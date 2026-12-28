@@ -1,4 +1,4 @@
-# Topic 1.3 - Introduction to Containers
+# Introduction to Containers
 
 ## 1. Why do we need containers?
 
