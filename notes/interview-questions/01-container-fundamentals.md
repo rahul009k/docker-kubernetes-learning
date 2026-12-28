@@ -102,3 +102,53 @@ No. Images must be compatible with the host kernel and architecture. Docker Desk
 ### Q11. Does each container have to run exactly one process?
 
 No. A common best practice is one primary application or service per container, but a container can run additional processes.
+
+## Topic 1.3 - Docker Architecture
+
+### Q1. What is the difference between the Docker Client and Docker Daemon?
+
+The Docker Client (CLI) accepts commands and sends requests to the daemon. The Docker Daemon (`dockerd`) receives those requests and manages Docker resources such as images, containers, networks and volumes.
+
+### Q2. What is Docker Engine? Is it the same as Docker Daemon?
+
+Docker Engine is Docker's client-server containerization technology, involving the CLI, Docker Engine API and daemon. The daemon is one component, not the entire Engine.
+
+### Q3. What happens when you run `docker run nginx`?
+
+The CLI requests that the daemon create and start a container. The daemon obtains the image from a registry if it is not local, prepares the container, and uses lower-level runtime components to start its process.
+
+### Q4. What is the Docker Engine API?
+
+It is a RESTful HTTP API that lets the Docker Client and other applications communicate with the Docker Daemon.
+
+### Q5. How does the Docker Client communicate with the daemon?
+
+Through the Docker Engine API. Depending on the environment, the connection commonly uses a Unix socket on Linux, a named pipe with Docker Desktop on Windows, or a secured remote transport such as TLS or SSH.
+
+### Q6. What is a container registry?
+
+A service that stores and distributes container images. Registries commonly provide authentication, access control, tags and digests.
+
+### Q7. What is the difference between Docker Hub and a container registry?
+
+A container registry is the general category of service. Docker Hub is one specific hosted container registry.
+
+### Q8. What is the difference between a registry and a repository?
+
+A registry is the service that stores and distributes images. A repository is a collection of related image versions hosted in that registry.
+
+### Q9. Does Docker Hub run containers?
+
+No. Docker Hub stores and distributes images. A Docker Engine on a host pulls an image and creates and runs containers from it.
+
+### Q10. How could a C# application create or stop containers programmatically?
+
+It could call the Docker Engine API using an HTTP client or use an appropriate Docker SDK. The connection to the daemon must be configured and secured.
+
+### Q11. Why is Docker Daemon access sensitive?
+
+Controlling a rootful Docker Daemon can often provide powerful control over the host. Do not expose an unauthenticated Docker API to a network.
+
+### Q12. What are `containerd` and `runc` used for?
+
+`containerd` manages container lifecycle operations. `runc` is commonly used to create and start container processes according to OCI runtime specifications.
