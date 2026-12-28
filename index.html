@@ -1,254 +1,338 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Docker to Kubernetes - Topic-wise Roadmap</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --background: #f4f7fb;
-      --surface: #ffffff;
-      --text: #172033;
-      --muted: #5d6678;
-      --primary: #2563eb;
-      --border: #dce3ed;
-      --accent: #eff6ff;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.55;
-    }
-
-    main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 48px 24px 72px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 2.25rem;
-    }
-
-    h2 {
-      margin: 0 0 16px;
-      color: var(--primary);
-      font-size: 1.25rem;
-    }
-
-    p {
-      margin: 0 0 24px;
-      color: var(--muted);
-    }
-
-    .topic {
-      margin: 18px 0;
-      padding: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(23, 32, 51, 0.05);
-    }
-
-    .topic strong {
-      color: var(--primary);
-    }
-
-    .labels {
-      margin: 12px 0 0;
-    }
-
-    .labels div {
-      margin: 8px 0;
-    }
-
-    .label {
-      display: inline-block;
-      min-width: 92px;
-      margin-right: 8px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    code {
-      padding: 2px 6px;
-      background: var(--accent);
-      border-radius: 4px;
-      font-family: Consolas, "Courier New", monospace;
-    }
-
-    @media (max-width: 640px) {
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Docker to Kubernetes, step by step</title>
+    <meta
+      name="claude:search"
+      content="A step-by-step learning roadmap from Docker to Kubernetes. Shows one topic at a time with its sub-topics, a practice task and a goal. Tick sub-topics to track progress."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #eef3f6;
+        --card: #fff;
+        --ink: #12283a;
+        --mute: #4d6475;
+        --line: #c9d8e2;
+        --acc: #0b6e99;
+        --on: #fff;
+        --ok: #1d7a4c;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #0f1c27;
+          --card: #172936;
+          --ink: #e6f0f6;
+          --mute: #9fb6c6;
+          --line: #2d4557;
+          --acc: #5cc2ea;
+          --on: #08202d;
+          --ok: #6fd6a0;
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0f1c27;
+        --card: #172936;
+        --ink: #e6f0f6;
+        --mute: #9fb6c6;
+        --line: #2d4557;
+        --acc: #5cc2ea;
+        --on: #08202d;
+        --ok: #6fd6a0;
+      }
+      :root {
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      * {
+        box-sizing: inherit;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+      }
       main {
-        padding: 24px 16px 48px;
+        max-width: 46rem;
+        margin: auto;
+        padding: 1.25rem;
       }
-
+      aside {
+        display: none;
+      }
+      @media (min-width: 900px) {
+        .wrap {
+          display: grid;
+          grid-template-columns: 18rem 1fr;
+          align-items: start;
+        }
+        aside {
+          display: block;
+          position: sticky;
+          top: env(safe-area-inset-top, 0px);
+          height: 100vh;
+          overflow-y: auto;
+          background: var(--card);
+          border-right: 1px solid var(--line);
+          padding: 1rem 0.6rem;
+        }
+        aside button {
+          display: block;
+          width: 100%;
+          text-align: left;
+          border: 0;
+          padding: 0.4rem 0.7rem;
+          font-size: 0.93rem;
+        }
+        aside button[aria-current] {
+          background: var(--acc);
+          color: var(--on);
+        }
+        main {
+          max-width: 70rem;
+          width: 100%;
+          padding: 2rem 2.5rem;
+        }
+        h2 {
+          font-size: 2.2rem;
+        }
+        select {
+          display: none;
+        }
+        #subs {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+        }
+        li {
+          margin: 0;
+          border-left: 0;
+          border-top: 4px solid var(--line);
+          border-radius: 6px;
+        }
+        li label {
+          height: 100%;
+          padding: 1.1rem 1.2rem;
+        }
+      }
       h1 {
-        font-size: 1.75rem;
+        font-size: 1.1rem;
+        margin: 0;
       }
-
-      .topic {
-        padding: 18px;
+      h2 {
+        font-size: 1.7rem;
+        line-height: 1.25;
+        margin: 1.25rem 0 0.75rem;
       }
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Docker to Kubernetes: Topic-wise Roadmap</h1>
-    <p>Follow the topics in order and go at your own pace. Move on when you can do what is listed under <strong>You can</strong>. Practice uses a small Order API and Notification API in ASP.NET Core.</p>
-
-    <section class="topic">
-      <h2>1. Container fundamentals</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Why Docker exists; problems with traditional deployment; containerisation, benefits, limits and uses; virtual machines, hypervisors, Docker architecture, namespaces, cgroups, container filesystems, shared kernels and WSL2.</div>
-        <div><span class="label">Practise</span>Install Docker Desktop and run your first container.</div>
-        <div><span class="label">You can</span>Explain what happens after <code>docker run</code>, and when to choose a VM.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>2. Installation and CLI</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Desktop and Engine setup, WSL2, Linux vs Windows containers; container lifecycle, detached and interactive modes, ports, logs, inspect, exec, stats and exit codes.</div>
-        <div><span class="label">Practise</span>Run and manage several Nginx containers.</div>
-        <div><span class="label">You can</span>Find out why a container stopped.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>3. Images and Dockerfiles</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Layers, manifests, tags, IDs, base and official images, registries, Dockerfile instructions, build context, naming, <code>.dockerignore</code> and build errors.</div>
-        <div><span class="label">Practise</span>Build images for Nginx and the Order API.</div>
-        <div><span class="label">You can</span>Write a Dockerfile from scratch and explain each line.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>4. Caching and image optimisation</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Layer caching and invalidation, BuildKit, cache mounts, external cache, multi-stage builds, SDK vs runtime images and image optimisation.</div>
-        <div><span class="label">Practise</span>Change different files and measure the rebuild time.</div>
-        <div><span class="label">You can</span>Make an image smaller and a build faster.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>5. Storage</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Writable layers, overlay filesystems, persistence, named and anonymous volumes, bind mounts, tmpfs, drivers, mount propagation and cleanup.</div>
-        <div><span class="label">Practise</span>Recreate a database container and keep its data.</div>
-        <div><span class="label">You can</span>Choose the right storage type and restore a backup.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>6. Networking</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>IP, subnets, DNS, TCP, UDP, ports, NAT, bridge and other networks, service discovery, aliases, isolation and network troubleshooting.</div>
-        <div><span class="label">Practise</span>Connect three containers on a custom network.</div>
-        <div><span class="label">You can</span>Debug two containers that cannot reach each other.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>7. Docker Compose</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Services, YAML, builds, ports, variables, <code>.env</code>, volumes, networks, restart policies, dependencies, health checks, secrets and overrides.</div>
-        <div><span class="label">Practise</span>Run the API and database from one Compose file.</div>
-        <div><span class="label">You can</span>Start a whole application with one command.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>8. Redis and distributed caching</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Hits, misses, eviction, cache patterns, Redis data types and persistence, TTL, stampede, penetration, consistency and ASP.NET Core caching.</div>
-        <div><span class="label">Practise</span>Cache the Order API reads.</div>
-        <div><span class="label">You can</span>Choose a caching pattern and keep data correct.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>9. RabbitMQ fundamentals</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Synchronous vs asynchronous communication, brokers, producers, consumers, queues, exchanges, virtual hosts, bindings and routing keys.</div>
-        <div><span class="label">Practise</span>Send an order event between the two APIs.</div>
-        <div><span class="label">You can</span>Design which messages go to which queue.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>10. Advanced RabbitMQ</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>ACK, NACK, rejection, requeue, persistence, publisher confirms, prefetch, retries, dead-letter queues, idempotency and competing consumers.</div>
-        <div><span class="label">Practise</span>Make a consumer fail, retry it and dead-letter the message.</div>
-        <div><span class="label">You can</span>Handle failures without losing or repeating work.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>11. Microservices</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Monolith vs microservices, service boundaries, database-per-service, messaging, gateways, partial failures, sagas and observability.</div>
-        <div><span class="label">Practise</span>Give each API its own container and database.</div>
-        <div><span class="label">You can</span>Explain what happens when one service is down.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>12. Security, registry and monitoring</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Non-root users, least privilege, capabilities, secrets, image scanning, private registries, tagging, logs, Prometheus, Grafana and alerts.</div>
-        <div><span class="label">Practise</span>Scan images and push versioned tags from a CI pipeline.</div>
-        <div><span class="label">You can</span>Ship a safe image and watch it run.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>13. Kubernetes fundamentals</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Orchestration, control plane, worker nodes, <code>kubectl</code>, YAML, Pods, ReplicaSets, Deployments, namespaces, labels and selectors.</div>
-        <div><span class="label">Practise</span>Deploy Nginx on a local cluster.</div>
-        <div><span class="label">You can</span>Explain how a deleted Pod comes back.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>14. Workloads and configuration</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Pod lifecycle, rolling updates, rollbacks, scaling, Jobs, CronJobs, DaemonSets, StatefulSets, Services, Ingress and Kubernetes configuration.</div>
-        <div><span class="label">Practise</span>Run several replicas behind a Service.</div>
-        <div><span class="label">You can</span>Release a new version and roll it back.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>15. Kubernetes storage and networking</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Volumes, persistent volumes and claims, StorageClasses, access modes, reclaim policies, snapshots, Ingress, TLS and CNI.</div>
-        <div><span class="label">Practise</span>Deploy a database with a persistent volume claim.</div>
-        <div><span class="label">You can</span>Restart a stateful service without losing data.</div>
-      </div>
-    </section>
-
-    <section class="topic">
-      <h2>16. Production and Helm</h2>
-      <div class="labels">
-        <div><span class="label">You will learn</span>Autoscaling, disruption budgets, quotas, scheduling, RBAC, security contexts, Helm charts, monitoring and deployment strategies.</div>
-        <div><span class="label">Practise</span>Deploy the whole application with Helm.</div>
-        <div><span class="label">You can</span>Upgrade, troubleshoot and roll back a release.</div>
-      </div>
-    </section>
-  </main>
-</body>
+      select,
+      button {
+        font: inherit;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0.55rem 0.8rem;
+      }
+      select {
+        width: 100%;
+        margin-top: 0.75rem;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      button.go {
+        background: var(--acc);
+        color: var(--on);
+        border-color: var(--acc);
+      }
+      :focus-visible {
+        outline: 3px solid var(--acc);
+        outline-offset: 2px;
+      }
+      progress {
+        width: 100%;
+        height: 0.5rem;
+        accent-color: var(--ok);
+      }
+      ol {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      li {
+        background: var(--card);
+        border-left: 4px solid var(--line);
+        margin-bottom: 0.6rem;
+      }
+      li.done {
+        border-color: var(--ok);
+      }
+      label {
+        display: flex;
+        gap: 0.8rem;
+        padding: 0.8rem 1rem;
+        cursor: pointer;
+      }
+      input {
+        margin-top: 0.35rem;
+        width: 1.1rem;
+        height: 1.1rem;
+        flex: none;
+        accent-color: var(--ok);
+      }
+      label span {
+        display: block;
+        color: var(--mute);
+        font-size: 0.93rem;
+      }
+      .task {
+        border-top: 1px solid var(--line);
+        margin-top: 1.25rem;
+        padding-top: 0.5rem;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <aside id="side" aria-label="Topics"></aside>
+      <main>
+        <h1>Docker to Kubernetes, step by step</h1>
+        <select id="pick" aria-label="Choose a topic"></select>
+        <p id="count"></p>
+        <progress id="bar" aria-label="Overall progress"></progress>
+        <h2 id="title"></h2>
+        <ol id="subs"></ol>
+        <div class="task">
+          <p><b>Practise:</b> <span id="do"></span></p>
+          <p><b>You can:</b> <span id="can"></span></p>
+        </div>
+        <nav>
+          <button id="prev">Previous topic</button
+          ><button id="next" class="go">Next topic</button>
+        </nav>
+      </main>
+    </div>
+    <script>
+      // topic ~ practise ~ goal ~ sub-topic: details | ...
+      const T =
+        `Container fundamentals~Install Docker Desktop and run your first container.~Explain what happens after docker run.~Introduction to containers: Docker, traditional deployment problems, containerisation, benefits and limits|Virtual machines vs containers: hypervisors, architecture, resources, isolation|Docker architecture: client, daemon, engine, REST API, registry, Docker Hub|Container internals: namespaces, cgroups, filesystem, shared kernel, security, WSL2
+Installation and CLI~Run several Nginx containers and manage their lifecycle.~Find out why a container stopped.~Environment setup: Docker Desktop, Engine, WSL2, Linux vs Windows containers|Docker commands: pull, images, ps, run, create, start, stop, pause, rm, rmi|Container management: lifecycle, ports, logs, inspect, exec, stats, exit codes
+Images and Dockerfiles~Build images for Nginx and the Order API.~Write a Dockerfile and explain each line.~Image fundamentals: layers, manifests, tags, IDs, base images, registries|Dockerfile instructions: FROM, WORKDIR, COPY, ADD, RUN, CMD, ENTRYPOINT, ENV, ARG, EXPOSE, USER, LABEL, VOLUME, HEALTHCHECK, SHELL, STOPSIGNAL|Building images: build context, naming, build arguments, .dockerignore, debugging
+Caching and optimisation~Change different files and measure the rebuild time.~Make an image smaller and a build faster.~Layer caching: reuse, invalidation, instruction order|BuildKit: parallel builds, cache, secret and SSH mounts, external cache|Build optimisation: multi-stage builds, runtime images, NuGet and Node caching|Cache management: inspect, prune, export, import, no-cache builds
+Storage~Recreate a database container and keep its data.~Choose the right storage and restore a backup.~Container filesystem: writable layer, overlay, ephemeral data|Storage types: named and anonymous volumes, bind mounts, tmpfs, drivers|Volume management: create, inspect, share, back up, restore, clean up|Stateful services: SQL Server, PostgreSQL, Redis, RabbitMQ, MinIO
+Networking~Connect three containers on a custom network.~Debug two containers that cannot reach each other.~Fundamentals: IP, subnets, DNS, TCP, UDP, ports, NAT|Network types: bridge, host, none, overlay, macvlan|Communication: service discovery, aliases, port publishing, isolation|Troubleshooting: refused connections, port conflicts, DNS, firewalls
+Docker Compose~Run the API and database from one Compose file.~Start a whole application with one command.~Fundamentals: YAML structure, services, images, builds|Configuration: ports, .env, volumes, networks, health checks, profiles, secrets|Lifecycle: up, down, build, pull, ps, logs, exec, restart, config|Advanced: override files, scaling, dependency conditions, resources
+Redis and caching~Cache the Order API reads.~Choose a caching pattern and keep data correct.~Caching fundamentals: hits, misses, eviction, in-memory and distributed|Redis architecture: strings, hashes, lists, sets, sorted sets, persistence|Advanced caching: TTL, cache-aside, write-through, stampede, penetration, consistency|Redis with .NET: StackExchange.Redis, IDistributedCache, serialisation, keys, security
+RabbitMQ fundamentals~Send an order event between the two APIs.~Decide which messages go to which queue.~Messaging: sync vs async, broker, producer, consumer, publish-subscribe|Architecture: virtual hosts, connections, channels, exchanges, queues, bindings|Exchange types: direct, fanout, topic, headers, default|Management: UI, publishing, consuming, Docker deployment
+Advanced RabbitMQ~Make a consumer fail, retry it and dead-letter the message.~Handle failures without losing or repeating work.~Reliability: ACK, NACK, durable queues, publisher confirms, prefetch|Error handling: retries, dead-letter queues, poison messages, idempotency|Advanced design: competing consumers, ordering, quorum queues, back pressure|RabbitMQ with .NET: RabbitMQ.Client, MassTransit, contracts, outbox and inbox
+Microservices~Give each API its own container and database.~Explain what happens when one service is down.~Fundamentals: monolith vs microservices, boundaries, database per service|Communication: REST, messaging, events, discovery, API gateway|Distributed challenges: partial failure, eventual consistency, saga, outbox|Containerised services: Dockerfiles, Compose, configuration, health, logging
+Security, registry, monitoring~Scan images and push versioned tags from a CI pipeline.~Ship a safe image and watch it run.~Security: non-root, least privilege, capabilities, secrets, scanning|Registry: Docker Hub, private registries, authentication, tagging|Monitoring: logs, stats, health, Prometheus, Grafana, alerts|Production practices: restart policies, limits, backup, troubleshooting
+Kubernetes fundamentals~Deploy Nginx on a local cluster.~Explain how a deleted Pod comes back.~Introduction: orchestration, Docker vs Kubernetes, use cases|Cluster architecture: control plane, API server, etcd, scheduler, kubelet, kube-proxy|Environment: kubectl, Minikube, Kind, YAML manifests|Core objects: Pods, ReplicaSets, Deployments, namespaces, labels, selectors
+Workloads and configuration~Run several replicas behind a Service.~Release a new version and roll it back.~Workloads: rolling updates, rollbacks, scaling, Jobs, DaemonSets, StatefulSets|Networking: ClusterIP, NodePort, LoadBalancer, DNS, Ingress, Network Policies|Configuration: ConfigMaps, Secrets, service accounts, requests and limits
+Storage and networking~Deploy a database with a persistent volume claim.~Restart a stateful service without losing data.~Storage: volumes, claims, StorageClasses, access modes, reclaim policies, snapshots|Advanced networking: Ingress rules, TLS, CNI, load balancing|Stateful services: databases, Redis, RabbitMQ, backup and recovery
+Production and Helm~Deploy the whole application with Helm.~Upgrade, troubleshoot and roll back a release.~Production management: autoscaling, disruption budgets, quotas, affinity, taints|Security: RBAC, service accounts, security contexts, Pod security standards|Helm: charts, values, templates, install, upgrade, rollback|Operations: monitoring, logging, blue-green, canary, CI/CD, disaster recovery`
+          .split("\n")
+          .map((l) => {
+            const [n, p, c, s] = l.split("~");
+            return { n, p, c, s: s.split("|") };
+          });
+      const $ = (id) => document.getElementById(id),
+        KEY = "roadmap-v1";
+      let st = { at: 0, done: {} };
+      try {
+        st = Object.assign(st, JSON.parse(localStorage.getItem(KEY)));
+      } catch (e) {}
+      const total = T.reduce((a, t) => a + t.s.length, 0);
+      T.forEach((t, i) => $("pick").add(new Option(`${i + 1}. ${t.n}`, i)));
+      T.forEach((t, i) => {
+        const b = document.createElement("button");
+        b.textContent = `${i + 1}. ${t.n}`;
+        b.onclick = () => {
+          show(i);
+          scrollTo(0, 0);
+        };
+        $("side").append(b);
+      });
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(st));
+        } catch (e) {}
+      }
+      function count() {
+        const d = Object.values(st.done).filter(Boolean).length;
+        $("count").textContent = `${d} of ${total} sub-topics done`;
+        $("bar").max = total;
+        $("bar").value = d;
+      }
+      function show(i) {
+        st.at = i;
+        save();
+        const t = T[i];
+        $("pick").value = i;
+        [...$("side").children].forEach((b, n) =>
+          n === i
+            ? b.setAttribute("aria-current", "true")
+            : b.removeAttribute("aria-current"),
+        );
+        $("title").textContent = `${i + 1}. ${t.n}`;
+        $("do").textContent = t.p;
+        $("can").textContent = t.c;
+        $("subs").replaceChildren(
+          ...t.s.map((s, j) => {
+            const k = i + "." + j,
+              x = s.indexOf(": "),
+              li = document.createElement("li");
+            li.innerHTML = `<label><input type="checkbox"><div><b></b><span></span></div></label>`;
+            li.querySelector("b").textContent =
+              `${i + 1}.${j + 1} ${s.slice(0, x)}`;
+            li.querySelector("span").textContent = s.slice(x + 2);
+            const box = li.querySelector("input");
+            box.checked = !!st.done[k];
+            li.className = box.checked ? "done" : "";
+            box.onchange = () => {
+              st.done[k] = box.checked;
+              li.className = box.checked ? "done" : "";
+              save();
+              count();
+            };
+            return li;
+          }),
+        );
+        $("prev").disabled = i === 0;
+        $("next").disabled = i === T.length - 1;
+        count();
+      }
+      $("pick").onchange = (e) => show(+e.target.value);
+      $("prev").onclick = () => {
+        show(st.at - 1);
+        scrollTo(0, 0);
+      };
+      $("next").onclick = () => {
+        show(st.at + 1);
+        scrollTo(0, 0);
+      };
+      show(T[st.at] ? st.at : 0);
+    </script>
+  </body>
 </html>
