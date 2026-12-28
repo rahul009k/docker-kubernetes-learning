@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docker to Kubernetes - Topic-wise Roadmap</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f4f7fb;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #5d6678;
+      --primary: #2563eb;
+      --border: #dce3ed;
+      --accent: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2.25rem;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .topic {
+      margin: 18px 0;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(23, 32, 51, 0.05);
+    }
+
+    .topic strong {
+      color: var(--primary);
+    }
+
+    .labels {
+      margin: 12px 0 0;
+    }
+
+    .labels div {
+      margin: 8px 0;
+    }
+
+    .label {
+      display: inline-block;
+      min-width: 92px;
+      margin-right: 8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    code {
+      padding: 2px 6px;
+      background: var(--accent);
+      border-radius: 4px;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding: 24px 16px 48px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .topic {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Docker to Kubernetes: Topic-wise Roadmap</h1>
+    <p>Follow the topics in order and go at your own pace. Move on when you can do what is listed under <strong>You can</strong>. Practice uses a small Order API and Notification API in ASP.NET Core.</p>
+
+    <section class="topic">
+      <h2>1. Container fundamentals</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Why Docker exists; problems with traditional deployment; containerisation, benefits, limits and uses; virtual machines, hypervisors, Docker architecture, namespaces, cgroups, container filesystems, shared kernels and WSL2.</div>
+        <div><span class="label">Practise</span>Install Docker Desktop and run your first container.</div>
+        <div><span class="label">You can</span>Explain what happens after <code>docker run</code>, and when to choose a VM.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>2. Installation and CLI</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Desktop and Engine setup, WSL2, Linux vs Windows containers; container lifecycle, detached and interactive modes, ports, logs, inspect, exec, stats and exit codes.</div>
+        <div><span class="label">Practise</span>Run and manage several Nginx containers.</div>
+        <div><span class="label">You can</span>Find out why a container stopped.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>3. Images and Dockerfiles</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Layers, manifests, tags, IDs, base and official images, registries, Dockerfile instructions, build context, naming, <code>.dockerignore</code> and build errors.</div>
+        <div><span class="label">Practise</span>Build images for Nginx and the Order API.</div>
+        <div><span class="label">You can</span>Write a Dockerfile from scratch and explain each line.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>4. Caching and image optimisation</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Layer caching and invalidation, BuildKit, cache mounts, external cache, multi-stage builds, SDK vs runtime images and image optimisation.</div>
+        <div><span class="label">Practise</span>Change different files and measure the rebuild time.</div>
+        <div><span class="label">You can</span>Make an image smaller and a build faster.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>5. Storage</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Writable layers, overlay filesystems, persistence, named and anonymous volumes, bind mounts, tmpfs, drivers, mount propagation and cleanup.</div>
+        <div><span class="label">Practise</span>Recreate a database container and keep its data.</div>
+        <div><span class="label">You can</span>Choose the right storage type and restore a backup.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>6. Networking</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>IP, subnets, DNS, TCP, UDP, ports, NAT, bridge and other networks, service discovery, aliases, isolation and network troubleshooting.</div>
+        <div><span class="label">Practise</span>Connect three containers on a custom network.</div>
+        <div><span class="label">You can</span>Debug two containers that cannot reach each other.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>7. Docker Compose</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Services, YAML, builds, ports, variables, <code>.env</code>, volumes, networks, restart policies, dependencies, health checks, secrets and overrides.</div>
+        <div><span class="label">Practise</span>Run the API and database from one Compose file.</div>
+        <div><span class="label">You can</span>Start a whole application with one command.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>8. Redis and distributed caching</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Hits, misses, eviction, cache patterns, Redis data types and persistence, TTL, stampede, penetration, consistency and ASP.NET Core caching.</div>
+        <div><span class="label">Practise</span>Cache the Order API reads.</div>
+        <div><span class="label">You can</span>Choose a caching pattern and keep data correct.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>9. RabbitMQ fundamentals</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Synchronous vs asynchronous communication, brokers, producers, consumers, queues, exchanges, virtual hosts, bindings and routing keys.</div>
+        <div><span class="label">Practise</span>Send an order event between the two APIs.</div>
+        <div><span class="label">You can</span>Design which messages go to which queue.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>10. Advanced RabbitMQ</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>ACK, NACK, rejection, requeue, persistence, publisher confirms, prefetch, retries, dead-letter queues, idempotency and competing consumers.</div>
+        <div><span class="label">Practise</span>Make a consumer fail, retry it and dead-letter the message.</div>
+        <div><span class="label">You can</span>Handle failures without losing or repeating work.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>11. Microservices</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Monolith vs microservices, service boundaries, database-per-service, messaging, gateways, partial failures, sagas and observability.</div>
+        <div><span class="label">Practise</span>Give each API its own container and database.</div>
+        <div><span class="label">You can</span>Explain what happens when one service is down.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>12. Security, registry and monitoring</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Non-root users, least privilege, capabilities, secrets, image scanning, private registries, tagging, logs, Prometheus, Grafana and alerts.</div>
+        <div><span class="label">Practise</span>Scan images and push versioned tags from a CI pipeline.</div>
+        <div><span class="label">You can</span>Ship a safe image and watch it run.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>13. Kubernetes fundamentals</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Orchestration, control plane, worker nodes, <code>kubectl</code>, YAML, Pods, ReplicaSets, Deployments, namespaces, labels and selectors.</div>
+        <div><span class="label">Practise</span>Deploy Nginx on a local cluster.</div>
+        <div><span class="label">You can</span>Explain how a deleted Pod comes back.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>14. Workloads and configuration</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Pod lifecycle, rolling updates, rollbacks, scaling, Jobs, CronJobs, DaemonSets, StatefulSets, Services, Ingress and Kubernetes configuration.</div>
+        <div><span class="label">Practise</span>Run several replicas behind a Service.</div>
+        <div><span class="label">You can</span>Release a new version and roll it back.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>15. Kubernetes storage and networking</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Volumes, persistent volumes and claims, StorageClasses, access modes, reclaim policies, snapshots, Ingress, TLS and CNI.</div>
+        <div><span class="label">Practise</span>Deploy a database with a persistent volume claim.</div>
+        <div><span class="label">You can</span>Restart a stateful service without losing data.</div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <h2>16. Production and Helm</h2>
+      <div class="labels">
+        <div><span class="label">You will learn</span>Autoscaling, disruption budgets, quotas, scheduling, RBAC, security contexts, Helm charts, monitoring and deployment strategies.</div>
+        <div><span class="label">Practise</span>Deploy the whole application with Helm.</div>
+        <div><span class="label">You can</span>Upgrade, troubleshoot and roll back a release.</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
